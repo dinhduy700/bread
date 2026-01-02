@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+	<meta charset="utf-8"/>
+	<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+	<title>Quản lý Kho Nguyên liệu - Bánh Mì Ngon</title>
+	<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+	<link href="https://fonts.googleapis.com" rel="preconnect"/>
+	<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+	<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+	<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+	<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec6d13",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221810",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+	</script>
+	<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings:
+                    'FILL' 0,
+                    'wght' 400,
+                    'GRAD' 0,
+                    'opsz' 24
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1;
+        }
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+	</style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-gray-900 dark:text-gray-100 font-display h-screen flex overflow-hidden">
+<!-- Sidebar -->
+<aside class="w-64 bg-white dark:bg-[#2a1e16] border-r border-gray-200 dark:border-gray-800 flex flex-col shrink-0 transition-colors duration-200">
+	<div class="p-6 flex flex-col gap-6">
+		<div class="flex items-center gap-3">
+			<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 shrink-0 shadow-sm" data-alt="Banh mi logo with simple illustration" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCOKrYqRxjLAlijrE1fivu3lFoPOyFqBvHC9sb_WSXpFlObcJUqwNo0umbkuebguZRKC3JMXKloFrZS8zl04B2V3JpMNxI32s2JN0yJqDC7zL2Yt4Tfu4mVbv6yLLgqr7O36g2Fe4UDpoQTH3TUnOMqsv7u6UrwcFiOf_yaEGVwiKUuI8sqzEIA3_I-GRVPGhti4ajcfW2sfVycdpFCCn_fjwIpI9O6Y7KJ84osbnwRCXC8Rq7jQLzirGR0mhX1g5sWlF3NbFlCYbpA");'></div>
+			<div class="flex flex-col overflow-hidden">
+				<h1 class="text-gray-900 dark:text-white text-base font-bold leading-tight truncate">Bánh Mì Ngon</h1>
+				<p class="text-gray-500 dark:text-gray-400 text-xs font-normal leading-normal truncate">Quản lý cửa hàng</p>
+			</div>
+		</div>
+		<nav class="flex flex-col gap-1">
+			<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors group" href="#">
+				<span class="material-symbols-outlined text-gray-500 group-hover:text-primary dark:text-gray-400 dark:group-hover:text-primary">dashboard</span>
+				<span class="text-sm font-medium">Tổng quan</span>
+			</a>
+			<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors group" href="#">
+				<span class="material-symbols-outlined text-gray-500 group-hover:text-primary dark:text-gray-400 dark:group-hover:text-primary">receipt_long</span>
+				<span class="text-sm font-medium">Đơn hàng</span>
+			</a>
+			<!-- Active Item -->
+			<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary dark:text-primary dark:bg-primary/20 transition-colors" href="#">
+				<span class="material-symbols-outlined filled">inventory_2</span>
+				<span class="text-sm font-bold">Kho hàng</span>
+			</a>
+			<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors group" href="#">
+				<span class="material-symbols-outlined text-gray-500 group-hover:text-primary dark:text-gray-400 dark:group-hover:text-primary">bar_chart</span>
+				<span class="text-sm font-medium">Báo cáo</span>
+			</a>
+			<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors group" href="#">
+				<span class="material-symbols-outlined text-gray-500 group-hover:text-primary dark:text-gray-400 dark:group-hover:text-primary">settings</span>
+				<span class="text-sm font-medium">Cài đặt</span>
+			</a>
+		</nav>
+	</div>
+	<div class="mt-auto p-6 border-t border-gray-200 dark:border-gray-800">
+		<div class="flex items-center gap-3 cursor-pointer">
+			<div class="size-8 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold text-xs">NV</div>
+			<div class="flex flex-col">
+				<p class="text-sm font-medium text-gray-900 dark:text-white">Nguyễn Văn A</p>
+				<p class="text-xs text-gray-500 dark:text-gray-400">Quản lý kho</p>
+			</div>
+		</div>
+	</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col h-full overflow-hidden bg-background-light dark:bg-background-dark relative">
+	<!-- Top Bar / Header -->
+	<header class="h-16 shrink-0 border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-[#2a1e16] px-6 flex items-center justify-between z-10">
+		<h2 class="text-xl font-bold text-gray-900 dark:text-white tracking-tight">Quản lý Kho Nguyên liệu</h2>
+		<div class="flex items-center gap-3">
+			<button class="size-10 flex items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-500 dark:text-gray-400 transition-colors relative">
+				<span class="material-symbols-outlined">notifications</span>
+				<span class="absolute top-2 right-2 size-2.5 bg-red-500 border-2 border-white dark:border-[#2a1e16] rounded-full"></span>
+			</button>
+			<div class="h-6 w-px bg-gray-200 dark:bg-gray-700 mx-1"></div>
+			<button class="hidden sm:flex items-center justify-center gap-2 rounded-lg h-9 px-4 bg-white dark:bg-transparent border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+				<span class="material-symbols-outlined text-[18px]">download</span>
+				<span>Xuất báo cáo</span>
+			</button>
+			<button class="flex items-center justify-center gap-2 rounded-lg h-9 px-4 bg-primary text-white text-sm font-bold shadow-md shadow-primary/20 hover:bg-primary/90 transition-colors">
+				<span class="material-symbols-outlined text-[18px]">add</span>
+				<span>Thêm nguyên liệu</span>
+			</button>
+		</div>
+	</header>
+	<!-- Scrollable Content -->
+	<div class="flex-1 overflow-y-auto no-scrollbar p-6">
+		<div class="max-w-[1200px] mx-auto flex flex-col gap-6">
+			<!-- Stats Cards -->
+			<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+				<!-- Card 1 -->
+				<div class="bg-white dark:bg-[#2a1e16] rounded-xl p-5 border border-gray-200 dark:border-gray-800 shadow-sm flex flex-col gap-3">
+					<div class="flex items-center justify-between">
+						<p class="text-gray-500 dark:text-gray-400 text-sm font-medium">Tổng số nguyên liệu</p>
+						<span class="p-1.5 rounded-lg bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 material-symbols-outlined text-[20px]">inventory_2</span>
+					</div>
+					<div class="flex items-end gap-2">
+						<p class="text-3xl font-bold text-gray-900 dark:text-white">45</p>
+						<p class="text-sm font-medium text-green-600 dark:text-green-400 mb-1 flex items-center">
+							<span class="material-symbols-outlined text-[16px]">trending_up</span>
+							+2 món mới
+						</p>
+					</div>
+				</div>
+				<!-- Card 2 -->
+				<div class="bg-white dark:bg-[#2a1e16] rounded-xl p-5 border border-primary/30 dark:border-primary/30 shadow-sm flex flex-col gap-3 relative overflow-hidden">
+					<div class="absolute right-0 top-0 w-16 h-16 bg-gradient-to-br from-primary/10 to-transparent rounded-bl-full -mr-4 -mt-4"></div>
+					<div class="flex items-center justify-between relative z-10">
+						<p class="text-gray-500 dark:text-gray-400 text-sm font-medium">Cảnh báo hết hàng</p>
+						<span class="p-1.5 rounded-lg bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 material-symbols-outlined text-[20px]">warning</span>
+					</div>
+					<div class="flex items-end gap-2 relative z-10">
+						<p class="text-3xl font-bold text-primary">5</p>
+						<p class="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">nguyên liệu dưới mức an toàn</p>
+					</div>
+				</div>
+				<!-- Card 3 -->
+				<div class="bg-white dark:bg-[#2a1e16] rounded-xl p-5 border border-gray-200 dark:border-gray-800 shadow-sm flex flex-col gap-3">
+					<div class="flex items-center justify-between">
+						<p class="text-gray-500 dark:text-gray-400 text-sm font-medium">Giá trị tồn kho</p>
+						<span class="p-1.5 rounded-lg bg-green-50 dark:bg-green-900/20 text-green-600 dark:text-green-400 material-symbols-outlined text-[20px]">payments</span>
+					</div>
+					<div class="flex items-end gap-2">
+						<p class="text-3xl font-bold text-gray-900 dark:text-white">12.5M</p>
+						<p class="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">VNĐ</p>
+					</div>
+				</div>
+			</div>
+			<!-- Filters & Search -->
+			<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white dark:bg-[#2a1e16] p-4 rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm">
+				<!-- Search -->
+				<div class="relative w-full md:w-96 group">
+					<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+						<span class="material-symbols-outlined text-gray-400 group-focus-within:text-primary transition-colors">search</span>
+					</div>
+					<input class="block w-full pl-10 pr-3 py-2.5 border-none rounded-lg leading-5 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all sm:text-sm" placeholder="Tìm kiếm theo tên, mã SKU..." type="text"/>
+				</div>
+				<!-- Chips -->
+				<div class="flex items-center gap-2 overflow-x-auto no-scrollbar w-full md:w-auto pb-1 md:pb-0">
+					<button class="flex shrink-0 items-center justify-center gap-x-2 rounded-lg bg-gray-900 dark:bg-white text-white dark:text-gray-900 px-4 py-2 text-sm font-medium transition-transform active:scale-95">
+						Tất cả
+					</button>
+					<button class="flex shrink-0 items-center justify-center gap-x-2 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 px-4 py-2 text-sm font-medium transition-colors">
+						<span class="material-symbols-outlined text-[18px]">warning</span>
+						Sắp hết
+					</button>
+					<button class="flex shrink-0 items-center justify-center gap-x-2 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 px-4 py-2 text-sm font-medium transition-colors">
+						<span class="material-symbols-outlined text-[18px]">eco</span>
+						Rau củ tươi
+					</button>
+					<button class="flex shrink-0 items-center justify-center gap-x-2 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 px-4 py-2 text-sm font-medium transition-colors">
+						<span class="material-symbols-outlined text-[18px]">kitchen</span>
+						Thịt &amp; Đồ nguội
+					</button>
+				</div>
+			</div>
+			<!-- Data Table -->
+			<div class="bg-white dark:bg-[#2a1e16] rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden">
+				<div class="overflow-x-auto">
+					<table class="w-full text-left border-collapse">
+						<thead>
+						<tr class="bg-gray-50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-gray-800">
+							<th class="px-6 py-4 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider w-16">
+								Ảnh
+							</th>
+							<th class="px-6 py-4 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+								Tên nguyên liệu
+							</th>
+							<th class="px-6 py-4 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+								Phân loại
+							</th>
+							<th class="px-6 py-4 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider text-right">
+								Tồn kho
+							</th>
+							<th class="px-6 py-4 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider text-center">
+								Trạng thái
+							</th>
+							<th class="px-6 py-4 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider text-right">
+								Cập nhật lần cuối
+							</th>
+							<th class="px-6 py-4 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider text-right">
+								Hành động
+							</th>
+						</tr>
+						</thead>
+						<tbody class="divide-y divide-gray-100 dark:divide-gray-800">
+						<!-- Row 1 -->
+						<tr class="group hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+							<td class="px-6 py-4 whitespace-nowrap">
+								<div class="size-10 rounded-lg bg-gray-200 bg-cover bg-center" data-alt="Close up of fresh bread loaf" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBZ6ztz4a8aDmNQSBNB6hvXWccrzMWs4ByK-BLsSjC_JM_BBMu3kqVx7WivZszWc3IYyhXM5jU20Xbk6ZDk1IWdhWegX-N_43gmglU3un3MoN7tJs0GVpdXcsBGlJyG3eMxg8Ky2ItLIFK-dnRXG1k_oFuEpuGfoicoIT0Pm7XorDEXjbYK7NX7MY4QSz2FZGlpwje51NUxJpNDnb86TNAfAiBB36JP6ox_RXK5TWR7vo4g8dWovongsg72aOKmNjpJa35n58kcsr3W");'></div>
+							</td>
+							<td class="px-6 py-4 whitespace-nowrap">
+								<div class="flex flex-col">
+									<span class="text-sm font-semibold text-gray-900 dark:text-white">Bánh Mì Ổ (Lớn)</span>
+									<span class="text-xs text-gray-500 dark:text-gray-400">SKU: BM-001</span>
+								</div>
+							</td>
+							<td class="px-6 py-4 whitespace-nowrap">
+								<span class="text-sm text-gray-700 dark:text-gray-300">Bánh mì</span>
+							</td>
+							<td class="px-6 py-4 whitespace-nowrap text-right">
+								<span class="text-sm font-bold text-gray-900 dark:text-white">150</span>
+								<span class="text-xs text-gray-500 ml-1">cái</span>
+							</td>
+							<td class="px-6 py-4 whitespace-nowrap text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">
+                                            Sẵn sàng
+                                        </span>
+							</td>
+							<td class="px-6 py-4 whitespace-nowrap text-right text-sm text-gray-500 dark:text-gray-400">
+								10 phút trước
+							</td>
+							<td class="px-6 py-4 whitespace-nowrap text-right">
+								<button class="text-gray-400 hover:text-primary transition-colors p-1 rounded-md hover:bg-primary/5">
+									<span class="material-symbols-outlined text-[20px]">edit_note</span>
+								</button>
+							</td>
+						</tr>
+						<!-- Row 2 - Low Stock -->
+						<tr class="group hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors bg-red-50/30 dark:bg-red-900/5">
+							<td class="px-6 py-4 whitespace-nowrap">
+								<div class="size-10 rounded-lg bg-gray-200 bg-cover bg-center" data-alt="Roasted pork belly crispy skin" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBCEvZtCUD1EJj3z9fTWpw6u6ICqYtmqDNbtrc27eupdjWA3ZJhPTPCpvLQgyivwexLSX6M7XgkosPNoe3Z1GfcEzdoJ0h0TmyYDtVfOzeaFQ3nJv_Y5fu3DVYBOlah6FVkYeQmky3psCHfIcMx6OwFx-PUo7BnenIQlIL67MVoRrgWxUiTE9-qJVK5pU8cFalu5a7DDvm6LiZe6cMadUf8AJvzUr0Ic-Z4v3T_wMjFOCT3cV4a9_7ta9YR8-FVC9CWXVoXCs2I_v-e");'></div>
+							</td>
+							<td class="px-6 py-4 whitespace-nowrap">
+								<div class="flex flex-col">
+									<span class="text-sm font-semibold text-gray-900 dark:text-white">Thịt Heo Quay</span>
+									<span class="text-xs text-gray-500 dark:text-gray-400">SKU: ME-005</span>
+								</div>
+							</td>
+							<td class="px-6 py-4 whitespace-nowrap">
+								<span class="text-sm text-gray-700 dark:text-gray-300">Thịt &amp; Đồ nguội</span>
+							</td>
+							<td class="px-6 py-4 whitespace-nowrap text-right">
+								<span class="text-sm font-bold text-red-600 dark:text-red-400">0.5</span>
+								<span class="text-xs text-gray-500 ml-1">kg</span>
+							</td>
+							<td class="px-6 py-4 whitespace-nowrap text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400">
+                                            Sắp hết
+                                        </span>
+							</td>
+							<td class="px-6 py-4 whitespace-nowrap text-right text-sm text-gray-500 dark:text-gray-400">
+								1 giờ trước
+							</td>
+							<td class="px-6 py-4 whitespace-nowrap text-right">
+								<button class="text-primary hover:text-primary transition-colors p-1 rounded-md hover:bg-primary/5 flex items-center gap-1 justify-end w-full">
+									<span class="text-xs font-bold">Nhập</span>
+									<span class="material-symbols-outlined text-[20px]">add_circle</span>
+								</button>
+							</td>
+						</tr>
+						<!-- Row 3 -->
+						<tr class="group hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+							<td class="px-6 py-4 whitespace-nowrap">
+								<div class="size-10 rounded-lg bg-gray-200 bg-cover bg-center" data-alt="Fresh sliced cucumber" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuASpEAbnge8PAKddM5S-XDSP9cTbFV04C6169Mr0n4eFTQEr_FBfGNDnnxBEetJCEjaV_Jz9qT2z2DivgRhSpNmidxAxG3dQYztymzLEbL9hk8657BIMHEx33zSnfKfS29KZtwOvW_tQZL7940U_keTCUTqXWd6gqpKkDCbTcwCsk_dN4oVD77HWG6liW6wtiQz5VzcAo52t1u-QX10hAS8WOhVdubMY9iX7MzT3tboA3p7shYUf9ToRBuka2FEc-17adfnNMT6Qda1");'></div>
+							</td>
+							<td class="px-6 py-4 whitespace-nowrap">
+								<div class="flex flex-col">
+									<span class="text-sm font-semibold text-gray-900 dark:text-white">Dưa Leo</span>
+									<span class="text-xs text-gray-500 dark:text-gray-400">SKU: VG-012</span>
+								</div>
+							</td>
+							<td class="px-6 py-4 whitespace-nowrap">
+								<span class="text-sm text-gray-700 dark:text-gray-300">Rau củ tươi</span>
+							</td>
+							<td class="px-6 py-4 whitespace-nowrap text-right">
+								<span class="text-sm font-bold text-gray-900 dark:text-white">5.2</span>
+								<span class="text-xs text-gray-500 ml-1">kg</span>
+							</td>
+							<td class="px-6 py-4 whitespace-nowrap text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">
+                                            Sẵn sàng
+                                        </span>
+							</td>
+							<td class="px-6 py-4 whitespace-nowrap text-right text-sm text-gray-500 dark:text-gray-400">
+								3 giờ trước
+							</td>
+							<td class="px-6 py-4 whitespace-nowrap text-right">
+								<button class="text-gray-400 hover:text-primary transition-colors p-1 rounded-md hover:bg-primary/5">
+									<span class="material-symbols-outlined text-[20px]">edit_note</span>
+								</button>
+							</td>
+						</tr>
+						<!-- Row 4 -->
+						<tr class="group hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+							<td class="px-6 py-4 whitespace-nowrap">
+								<div class="size-10 rounded-lg bg-gray-200 bg-cover bg-center" data-alt="Fresh green cilantro bunch" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBmlmuBNqR08T0WAQyPurFMj5aaxHf7AtGEVviEkQ1i9qIQgBbOz6EoF1rHaBvj4bukXFxVpy4lRB_czUO1hwrFnc_bkkW6Zv1PXTzbN81GMgQCop5rxIiVDzGKuJ0rES5Vk88QZk4ph5mQqfpy2foucvzO486Dwh_dSpWV1pxm6t9AxVUo01C1fsw7_vV0hdaExfF0QbAyNM7z2HF8ObMJMz80CvAHPwlaglwLqusqZsCg1KpWMoRpZIyhkynlLTIE2OJukA9udsP6");'></div>
+							</td>
+							<td class="px-6 py-4 whitespace-nowrap">
+								<div class="flex flex-col">
+									<span class="text-sm font-semibold text-gray-900 dark:text-white">Ngò Rí</span>
+									<span class="text-xs text-gray-500 dark:text-gray-400">SKU: VG-015</span>
+								</div>
+							</td>
+							<td class="px-6 py-4 whitespace-nowrap">
+								<span class="text-sm text-gray-700 dark:text-gray-300">Rau củ tươi</span>
+							</td>
+							<td class="px-6 py-4 whitespace-nowrap text-right">
+								<span class="text-sm font-bold text-gray-900 dark:text-white">1.0</span>
+								<span class="text-xs text-gray-500 ml-1">kg</span>
+							</td>
+							<td class="px-6 py-4 whitespace-nowrap text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">
+                                            Sẵn sàng
+                                        </span>
+							</td>
+							<td class="px-6 py-4 whitespace-nowrap text-right text-sm text-gray-500 dark:text-gray-400">
+								Hôm qua
+							</td>
+							<td class="px-6 py-4 whitespace-nowrap text-right">
+								<button class="text-gray-400 hover:text-primary transition-colors p-1 rounded-md hover:bg-primary/5">
+									<span class="material-symbols-outlined text-[20px]">edit_note</span>
+								</button>
+							</td>
+						</tr>
+						<!-- Row 5 - Out of stock -->
+						<tr class="group hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors opacity-60">
+							<td class="px-6 py-4 whitespace-nowrap">
+								<div class="size-10 rounded-lg bg-gray-200 bg-cover bg-center" data-alt="Jar of pate" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA2-8dxR8kzL9TqHbjAD9cNAIyVqDUgl9Mv6Joxk4BVOa7NBh4QOisEXrZhZSdOyeikmEMbOSlIpUPltwsFhmpJiPchhpuhjuzLatLMTCzlRJWPIrJ0CFc7koLeY8rfXtK4lx_sw1rZZPWTmaED4Tu_-rVtvgqwr36SrLMdoG2pFmBmfG27oKG7-Wq2CZsgs8othfswPn37wY47QI0LF3_wx25UvH3mWIfBSp7jfE_R56VaMiYs9WfDFwJJnDLNlvqZo410Hxyu8yF4");'></div>
+							</td>
+							<td class="px-6 py-4 whitespace-nowrap">
+								<div class="flex flex-col">
+									<span class="text-sm font-semibold text-gray-900 dark:text-white">Pate Gan</span>
+									<span class="text-xs text-gray-500 dark:text-gray-400">SKU: ME-002</span>
+								</div>
+							</td>
+							<td class="px-6 py-4 whitespace-nowrap">
+								<span class="text-sm text-gray-700 dark:text-gray-300">Thịt &amp; Đồ nguội</span>
+							</td>
+							<td class="px-6 py-4 whitespace-nowrap text-right">
+								<span class="text-sm font-bold text-gray-400 dark:text-gray-500">0</span>
+								<span class="text-xs text-gray-500 ml-1">kg</span>
+							</td>
+							<td class="px-6 py-4 whitespace-nowrap text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300">
+                                            Hết hàng
+                                        </span>
+							</td>
+							<td class="px-6 py-4 whitespace-nowrap text-right text-sm text-gray-500 dark:text-gray-400">
+								2 ngày trước
+							</td>
+							<td class="px-6 py-4 whitespace-nowrap text-right">
+								<button class="text-primary hover:text-primary transition-colors p-1 rounded-md hover:bg-primary/5 flex items-center gap-1 justify-end w-full">
+									<span class="text-xs font-bold">Nhập</span>
+									<span class="material-symbols-outlined text-[20px]">add_circle</span>
+								</button>
+							</td>
+						</tr>
+						</tbody>
+					</table>
+				</div>
+				<!-- Pagination -->
+				<div class="bg-white dark:bg-[#2a1e16] px-6 py-4 border-t border-gray-200 dark:border-gray-800 flex items-center justify-between">
+<span class="text-sm text-gray-500 dark:text-gray-400">
+                            Hiển thị <span class="font-medium text-gray-900 dark:text-white">1</span> đến <span class="font-medium text-gray-900 dark:text-white">5</span> của <span class="font-medium text-gray-900 dark:text-white">45</span> kết quả
+                        </span>
+					<div class="flex items-center gap-2">
+						<button class="p-2 rounded-lg border border-gray-300 dark:border-gray-600 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-50 disabled:cursor-not-allowed">
+							<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+						</button>
+						<button class="p-2 rounded-lg border border-gray-300 dark:border-gray-600 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800">
+							<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+		<footer class="mt-8 text-center text-sm text-gray-400 dark:text-gray-600 pb-4">
+			© 2024 Bánh Mì Ngon Management System. All rights reserved.
+		</footer>
+	</div>
+</main>
+</body></html>

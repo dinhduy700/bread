@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Banh Mi Manager - Báo cáo Doanh thu</title>
+  <!-- Material Symbols -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <!-- Theme Config -->
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#ec6d13",
+            "background-light": "#f8f7f6",
+            "background-dark": "#221810",
+            "surface-light": "#ffffff",
+            "surface-dark": "#2d231b",
+            "text-main": "#1b130d",
+            "text-secondary": "#9a6c4c",
+          },
+          fontFamily: {
+            "display": ["Inter", "sans-serif"],
+            "body": ["Inter", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "2xl": "1rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    /* Hide scrollbar for clean UI */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-main dark:text-gray-100 font-display transition-colors duration-200">
+<div class="flex h-screen w-full overflow-hidden">
+  <!-- Sidebar -->
+  <div class="w-64 h-full bg-surface-light dark:bg-surface-dark border-r border-gray-200 dark:border-gray-800 flex flex-col shrink-0 transition-colors duration-200 z-20">
+    <div class="p-6 flex items-center gap-3">
+      <div class="bg-center bg-no-repeat bg-cover rounded-full size-10 shadow-sm shrink-0" data-alt="Logo of a banh mi sandwich with vibrant ingredients" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAhhGa80NsAtvPgSED7uJ96Q6PtNhmGVWdYmU7kkk7J6ENpufadHdRMw0Y98lte5yo_izxw_XXyZx-JMfKVGE-Fe-LBccParsIr4Ib54_JrEndK-OzITL6ekqs-Ag1t16_UwaHxNwQt7tqW4VyZ4e3uXVcEG7AP10jb1pAcs6BjDu59dcmlN8haduVZiCYoI3sfwJ2iHz23ltXou3YbXLkxeQkcxEwHDdS1TBFHpNroAAW1yJ446nlHfVB6HncDBNlTVW68JcalGItk");'></div>
+      <h1 class="text-lg font-bold tracking-tight text-gray-900 dark:text-white">Banh Mi Manager</h1>
+    </div>
+    <nav class="flex-1 px-4 flex flex-col gap-2 overflow-y-auto no-scrollbar">
+      <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors group text-gray-700 dark:text-gray-300" href="#">
+        <span class="material-symbols-outlined text-gray-500 group-hover:text-primary dark:text-gray-400">dashboard</span>
+        <span class="text-sm font-medium">Tổng quan</span>
+      </a>
+      <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors group text-gray-700 dark:text-gray-300" href="#">
+        <span class="material-symbols-outlined text-gray-500 group-hover:text-primary dark:text-gray-400">shopping_bag</span>
+        <span class="text-sm font-medium">Đơn hàng</span>
+      </a>
+      <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors group text-gray-700 dark:text-gray-300" href="#">
+        <span class="material-symbols-outlined text-gray-500 group-hover:text-primary dark:text-gray-400">inventory_2</span>
+        <span class="text-sm font-medium">Kho hàng</span>
+      </a>
+      <!-- Active Item -->
+      <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary dark:text-primary transition-colors" href="#">
+        <span class="material-symbols-outlined fill-current">bar_chart</span>
+        <span class="text-sm font-bold">Báo cáo</span>
+      </a>
+      <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors group text-gray-700 dark:text-gray-300" href="#">
+        <span class="material-symbols-outlined text-gray-500 group-hover:text-primary dark:text-gray-400">group</span>
+        <span class="text-sm font-medium">Khách hàng</span>
+      </a>
+      <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors group text-gray-700 dark:text-gray-300" href="#">
+        <span class="material-symbols-outlined text-gray-500 group-hover:text-primary dark:text-gray-400">settings</span>
+        <span class="text-sm font-medium">Cài đặt</span>
+      </a>
+    </nav>
+    <div class="p-4 border-t border-gray-200 dark:border-gray-800">
+      <div class="flex items-center gap-3">
+        <div class="size-9 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-gray-600 dark:text-gray-300">
+          <span class="material-symbols-outlined text-xl">person</span>
+        </div>
+        <div class="flex flex-col">
+          <p class="text-sm font-medium text-gray-900 dark:text-white">Admin Quản lý</p>
+          <p class="text-xs text-gray-500 dark:text-gray-400">admin@banhmi.vn</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Main Content -->
+  <main class="flex-1 flex flex-col h-full overflow-y-auto bg-background-light dark:bg-background-dark scroll-smooth">
+    <div class="max-w-7xl mx-auto w-full p-6 lg:p-8 space-y-8">
+      <!-- Header -->
+      <header class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="flex flex-col gap-2">
+          <h1 class="text-3xl md:text-4xl font-black tracking-tight text-gray-900 dark:text-white">Báo cáo Doanh thu</h1>
+          <p class="text-text-secondary dark:text-gray-400 text-base">Theo dõi hiệu suất kinh doanh, doanh số và lợi nhuận của cửa hàng.</p>
+        </div>
+        <button class="flex items-center justify-center gap-2 rounded-lg bg-primary hover:bg-orange-600 text-white px-5 py-2.5 text-sm font-bold shadow-sm transition-all active:scale-95">
+          <span class="material-symbols-outlined text-[20px]">download</span>
+          <span>Xuất báo cáo</span>
+        </button>
+      </header>
+      <!-- Filters (Chips) -->
+      <section class="flex flex-wrap gap-3">
+        <button class="flex h-9 items-center justify-center rounded-lg bg-primary text-white px-4 text-sm font-medium shadow-sm transition-colors">
+          Hôm nay
+        </button>
+        <button class="flex h-9 items-center justify-center rounded-lg bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 px-4 text-sm font-medium transition-colors">
+          Tuần này
+        </button>
+        <button class="flex h-9 items-center justify-center rounded-lg bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 px-4 text-sm font-medium transition-colors">
+          Tháng này
+        </button>
+        <button class="flex h-9 items-center justify-center gap-2 rounded-lg bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 px-4 text-sm font-medium transition-colors">
+          <span>Tùy chỉnh</span>
+          <span class="material-symbols-outlined text-[16px]">calendar_month</span>
+        </button>
+      </section>
+      <!-- KPI Stats -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Stat Card 1 -->
+        <div class="flex flex-col gap-1 p-5 rounded-xl bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex items-center justify-between mb-2">
+            <p class="text-gray-600 dark:text-gray-400 text-sm font-medium">Tổng doanh thu</p>
+            <span class="material-symbols-outlined text-primary bg-primary/10 p-1.5 rounded-md text-[20px]">payments</span>
+          </div>
+          <p class="text-3xl font-bold text-gray-900 dark:text-white tracking-tight">15,200,000 ₫</p>
+          <div class="flex items-center gap-1 mt-1">
+            <span class="material-symbols-outlined text-green-600 text-sm">trending_up</span>
+            <p class="text-green-600 text-sm font-bold">+12%</p>
+            <p class="text-gray-400 text-xs ml-1">so với hôm qua</p>
+          </div>
+        </div>
+        <!-- Stat Card 2 -->
+        <div class="flex flex-col gap-1 p-5 rounded-xl bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex items-center justify-between mb-2">
+            <p class="text-gray-600 dark:text-gray-400 text-sm font-medium">Lợi nhuận</p>
+            <span class="material-symbols-outlined text-primary bg-primary/10 p-1.5 rounded-md text-[20px]">account_balance_wallet</span>
+          </div>
+          <p class="text-3xl font-bold text-gray-900 dark:text-white tracking-tight">6,500,000 ₫</p>
+          <div class="flex items-center gap-1 mt-1">
+            <span class="material-symbols-outlined text-green-600 text-sm">trending_up</span>
+            <p class="text-green-600 text-sm font-bold">+8%</p>
+            <p class="text-gray-400 text-xs ml-1">so với hôm qua</p>
+          </div>
+        </div>
+        <!-- Stat Card 3 -->
+        <div class="flex flex-col gap-1 p-5 rounded-xl bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex items-center justify-between mb-2">
+            <p class="text-gray-600 dark:text-gray-400 text-sm font-medium">Số bánh đã bán</p>
+            <span class="material-symbols-outlined text-primary bg-primary/10 p-1.5 rounded-md text-[20px]">lunch_dining</span>
+          </div>
+          <p class="text-3xl font-bold text-gray-900 dark:text-white tracking-tight">450</p>
+          <div class="flex items-center gap-1 mt-1">
+            <span class="material-symbols-outlined text-green-600 text-sm">trending_up</span>
+            <p class="text-green-600 text-sm font-bold">+15%</p>
+            <p class="text-gray-400 text-xs ml-1">so với hôm qua</p>
+          </div>
+        </div>
+        <!-- Stat Card 4 -->
+        <div class="flex flex-col gap-1 p-5 rounded-xl bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex items-center justify-between mb-2">
+            <p class="text-gray-600 dark:text-gray-400 text-sm font-medium">Giá trị đơn TB</p>
+            <span class="material-symbols-outlined text-primary bg-primary/10 p-1.5 rounded-md text-[20px]">receipt_long</span>
+          </div>
+          <p class="text-3xl font-bold text-gray-900 dark:text-white tracking-tight">33,700 ₫</p>
+          <div class="flex items-center gap-1 mt-1">
+            <span class="material-symbols-outlined text-red-500 text-sm">trending_down</span>
+            <p class="text-red-500 text-sm font-bold">-2%</p>
+            <p class="text-gray-400 text-xs ml-1">so với hôm qua</p>
+          </div>
+        </div>
+      </section>
+      <!-- Charts Area -->
+      <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Main Revenue Chart -->
+        <div class="lg:col-span-2 rounded-xl bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-gray-800 p-6 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+              <h3 class="text-lg font-bold text-gray-900 dark:text-white">Xu hướng doanh thu</h3>
+              <p class="text-sm text-gray-500 dark:text-gray-400">7 ngày gần nhất</p>
+            </div>
+            <div class="flex items-center gap-2 text-sm bg-gray-50 dark:bg-gray-800 p-1 rounded-lg border border-gray-200 dark:border-gray-700">
+              <button class="px-3 py-1 rounded bg-white dark:bg-gray-600 shadow-sm text-gray-900 dark:text-white font-medium">Doanh thu</button>
+              <button class="px-3 py-1 rounded text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors">Lợi nhuận</button>
+            </div>
+          </div>
+          <!-- Simulated Chart SVG -->
+          <div class="relative h-[250px] w-full">
+            <svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 800 250">
+              <!-- Grid Lines -->
+              <line class="dark:stroke-gray-700" stroke="#e5e7eb" stroke-width="1" x1="0" x2="800" y1="200" y2="200"></line>
+              <line class="dark:stroke-gray-700" stroke="#e5e7eb" stroke-dasharray="4 4" stroke-width="1" x1="0" x2="800" y1="150" y2="150"></line>
+              <line class="dark:stroke-gray-700" stroke="#e5e7eb" stroke-dasharray="4 4" stroke-width="1" x1="0" x2="800" y1="100" y2="100"></line>
+              <line class="dark:stroke-gray-700" stroke="#e5e7eb" stroke-dasharray="4 4" stroke-width="1" x1="0" x2="800" y1="50" y2="50"></line>
+              <!-- Gradient Fill -->
+              <defs>
+                <lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#ec6d13" stop-opacity="0.2"></stop>
+                  <stop offset="100%" stop-color="#ec6d13" stop-opacity="0"></stop>
+                </lineargradient>
+              </defs>
+              <path d="M0,200 L114,140 L228,160 L342,80 L456,120 L570,60 L684,90 L800,40 V200 H0 Z" fill="url(#chartGradient)"></path>
+              <!-- Line -->
+              <path d="M0,200 L114,140 L228,160 L342,80 L456,120 L570,60 L684,90 L800,40" fill="none" stroke="#ec6d13" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+              <!-- Points -->
+              <circle cx="114" cy="140" fill="white" r="4" stroke="#ec6d13" stroke-width="2"></circle>
+              <circle cx="228" cy="160" fill="white" r="4" stroke="#ec6d13" stroke-width="2"></circle>
+              <circle cx="342" cy="80" fill="white" r="4" stroke="#ec6d13" stroke-width="2"></circle>
+              <circle cx="456" cy="120" fill="white" r="4" stroke="#ec6d13" stroke-width="2"></circle>
+              <circle cx="570" cy="60" fill="white" r="4" stroke="#ec6d13" stroke-width="2"></circle>
+              <circle cx="684" cy="90" fill="white" r="4" stroke="#ec6d13" stroke-width="2"></circle>
+              <circle cx="800" cy="40" fill="white" r="4" stroke="#ec6d13" stroke-width="2"></circle>
+            </svg>
+          </div>
+          <div class="flex justify-between mt-4 text-xs font-medium text-gray-500 dark:text-gray-400">
+            <span>Thứ 2</span>
+            <span>Thứ 3</span>
+            <span>Thứ 4</span>
+            <span>Thứ 5</span>
+            <span>Thứ 6</span>
+            <span>Thứ 7</span>
+            <span>CN</span>
+          </div>
+        </div>
+        <!-- Top Selling Items -->
+        <div class="rounded-xl bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-gray-800 p-6 shadow-sm flex flex-col">
+          <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-6">Bánh mì bán chạy</h3>
+          <div class="flex flex-col gap-6 flex-1 justify-center">
+            <!-- Item 1 -->
+            <div class="flex flex-col gap-2">
+              <div class="flex justify-between text-sm">
+                <span class="font-medium text-gray-900 dark:text-gray-200">Bánh mì đầy đủ</span>
+                <span class="text-gray-500">45%</span>
+              </div>
+              <div class="w-full bg-gray-100 dark:bg-gray-700 rounded-full h-2.5">
+                <div class="bg-primary h-2.5 rounded-full" style="width: 45%"></div>
+              </div>
+            </div>
+            <!-- Item 2 -->
+            <div class="flex flex-col gap-2">
+              <div class="flex justify-between text-sm">
+                <span class="font-medium text-gray-900 dark:text-gray-200">Bánh mì chảo</span>
+                <span class="text-gray-500">25%</span>
+              </div>
+              <div class="w-full bg-gray-100 dark:bg-gray-700 rounded-full h-2.5">
+                <div class="bg-[#f0a05a] h-2.5 rounded-full" style="width: 25%"></div>
+              </div>
+            </div>
+            <!-- Item 3 -->
+            <div class="flex flex-col gap-2">
+              <div class="flex justify-between text-sm">
+                <span class="font-medium text-gray-900 dark:text-gray-200">Bánh mì trứng</span>
+                <span class="text-gray-500">20%</span>
+              </div>
+              <div class="w-full bg-gray-100 dark:bg-gray-700 rounded-full h-2.5">
+                <div class="bg-[#fcd0a1] h-2.5 rounded-full" style="width: 20%"></div>
+              </div>
+            </div>
+            <!-- Item 4 -->
+            <div class="flex flex-col gap-2">
+              <div class="flex justify-between text-sm">
+                <span class="font-medium text-gray-900 dark:text-gray-200">Khác</span>
+                <span class="text-gray-500">10%</span>
+              </div>
+              <div class="w-full bg-gray-100 dark:bg-gray-700 rounded-full h-2.5">
+                <div class="bg-gray-300 dark:bg-gray-500 h-2.5 rounded-full" style="width: 10%"></div>
+              </div>
+            </div>
+          </div>
+          <button class="mt-6 text-primary text-sm font-bold hover:underline w-fit">Xem chi tiết món ăn</button>
+        </div>
+      </section>
+      <!-- Recent Orders Table -->
+      <section class="rounded-xl bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden">
+        <div class="p-6 border-b border-gray-200 dark:border-gray-800 flex justify-between items-center">
+          <h3 class="text-lg font-bold text-gray-900 dark:text-white">Đơn hàng gần đây</h3>
+          <a class="text-sm font-medium text-primary hover:text-orange-700 transition-colors" href="#">Xem tất cả</a>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-gray-50 dark:bg-gray-900/50 text-gray-500 dark:text-gray-400 font-medium">
+            <tr>
+              <th class="px-6 py-4">Mã đơn</th>
+              <th class="px-6 py-4">Thời gian</th>
+              <th class="px-6 py-4">Món</th>
+              <th class="px-6 py-4">Tổng tiền</th>
+              <th class="px-6 py-4">Trạng thái</th>
+            </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200 dark:divide-gray-800">
+            <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+              <td class="px-6 py-4 font-medium text-gray-900 dark:text-white">#BM-2024</td>
+              <td class="px-6 py-4 text-gray-500 dark:text-gray-400">10:45 AM</td>
+              <td class="px-6 py-4 text-gray-900 dark:text-gray-200">2x Bánh mì đặc biệt, 1x Coca</td>
+              <td class="px-6 py-4 font-bold text-gray-900 dark:text-white">85,000 ₫</td>
+              <td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">
+                                            Hoàn thành
+                                        </span>
+              </td>
+            </tr>
+            <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+              <td class="px-6 py-4 font-medium text-gray-900 dark:text-white">#BM-2023</td>
+              <td class="px-6 py-4 text-gray-500 dark:text-gray-400">10:32 AM</td>
+              <td class="px-6 py-4 text-gray-900 dark:text-gray-200">1x Bánh mì chảo</td>
+              <td class="px-6 py-4 font-bold text-gray-900 dark:text-white">45,000 ₫</td>
+              <td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">
+                                            Hoàn thành
+                                        </span>
+              </td>
+            </tr>
+            <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+              <td class="px-6 py-4 font-medium text-gray-900 dark:text-white">#BM-2022</td>
+              <td class="px-6 py-4 text-gray-500 dark:text-gray-400">10:15 AM</td>
+              <td class="px-6 py-4 text-gray-900 dark:text-gray-200">5x Bánh mì heo quay</td>
+              <td class="px-6 py-4 font-bold text-gray-900 dark:text-white">125,000 ₫</td>
+              <td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400">
+                                            Đang giao
+                                        </span>
+              </td>
+            </tr>
+            <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+              <td class="px-6 py-4 font-medium text-gray-900 dark:text-white">#BM-2021</td>
+              <td class="px-6 py-4 text-gray-500 dark:text-gray-400">09:50 AM</td>
+              <td class="px-6 py-4 text-gray-900 dark:text-gray-200">1x Bánh mì trứng, 1x Cà phê sữa</td>
+              <td class="px-6 py-4 font-bold text-gray-900 dark:text-white">40,000 ₫</td>
+              <td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">
+                                            Hoàn thành
+                                        </span>
+              </td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <!-- Footer -->
+      <footer class="text-center text-sm text-gray-400 dark:text-gray-600 pb-4">
+        <p>© 2024 Banh Mi Manager App. All rights reserved.</p>
+      </footer>
+    </div>
+  </main>
+</div>
+</body></html>
